@@ -1,0 +1,47 @@
+# Churnlens
+
+** About the data **
+
+Source: https://archive.ics.uci.edu/dataset/563/iranian%2Bchurn%2Bdataset?utm_source=chatgpt.com
+
+Iranian Churn
+
+Iranian telecom company's database for over a period of 12 months.
+
+df.shape - (3150,13)
+each row representing a customer
+
+Attributes:
+call failures, frequency of SMS, number of complaints, number of distinct calls, subscription length, age group, the charge amount, type of service, seconds of use, status, frequency of use, and Customer Value
+
+All of the attributes except for attribute churn is the aggregated data of the first 9 months. The churn labels are the state of the customers at the end of 12 months. The three months is the designated planning gap.
+
+from ucimlrepo import fetch_ucirepo 
+  
+# fetch dataset 
+iranian_churn = fetch_ucirepo(id=563) 
+  
+# data (as pandas dataframes) 
+X = iranian_churn.data.features 
+y = iranian_churn.data.targets 
+  
+# metadata 
+print(iranian_churn.metadata) 
+  
+# variable information 
+print(iranian_churn.variables) 
+
+Anonymous Customer ID
+Call Failures: number of call failures
+Complains: binary (0: No complaint, 1: complaint)
+Subscription Length: total months of subscription
+Charge Amount: Ordinal attribute (0: lowest amount, 9: highest amount)
+Seconds of Use: total seconds of calls
+Frequency of use: total number of calls
+Frequency of SMS: total number of text messages
+Distinct Called Numbers: total number of distinct phone calls 
+Age Group: ordinal attribute (1: younger age, 5: older age)
+Tariff Plan: binary (1: Pay as you go, 2: contractual)
+Status: binary (1: active, 2: non-active)
+Churn: binary (1: churn, 0: non-churn) - Class label
+Customer Value: The calculated value of customer
